@@ -24,7 +24,7 @@ namespace BornToDig.CharacterMVP
             GUI.Label(new Rect(38f, 35f, 275f, 28f), "BORN TO DIG - CHARACTER MVP", titleStyle);
             GUI.Label(new Rect(38f, 70f, 270f, 82f),
                 "WASD / Arrows   Move\n" +
-                "Mouse           Look\n" +
+                "Mouse   Look     V   FPS / TPS\n" +
                 "Space           Jump\n" +
                 "Hold LMB        Swing pickaxe\n" +
                 "Esc             Release cursor",

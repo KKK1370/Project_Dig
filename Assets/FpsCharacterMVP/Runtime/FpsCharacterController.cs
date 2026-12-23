@@ -29,6 +29,8 @@ namespace BornToDig.CharacterMVP
         private bool inputCaptured;
         private bool externalInputBlocked;
 
+        internal float WalkSpeed => walkSpeed;
+        internal float JumpVelocityRatio => verticalVelocity / Mathf.Max(.01f, Mathf.Sqrt(-2f * gravity * jumpHeight));
         public bool InputCaptured => inputCaptured;
         public Camera PlayerCamera => playerCamera;
 

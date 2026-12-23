@@ -19,7 +19,13 @@ namespace BornToDig.CharacterMVP
         private Material runtimeMetalMaterial;
 
         public bool IsSwinging => swingRoutine != null;
+        internal int SwingFrame { get; private set; } = -1;
         public float SwingInterval => swingInterval;
+
+        internal void SetFirstPersonVisible(bool visible)
+        {
+            if (pickaxeRoot != null) pickaxeRoot.gameObject.SetActive(visible);
+        }
 
         private void Awake()
         {
@@ -29,7 +35,7 @@ namespace BornToDig.CharacterMVP
 
         private void Update()
         {
-            if (characterController == null || !characterController.InputCaptured || IsSwinging)
+            if (characterController == null || !characterController.InputCaptured)
             {
                 return;
             }
@@ -40,8 +46,13 @@ namespace BornToDig.CharacterMVP
                 swingHeld |= Gamepad.current.rightTrigger.isPressed;
             }
 
-            if (swingHeld && Time.unscaledTime >= nextSwingTime)
+            // Match MiningTool: a fresh press starts a strike even during recovery.
+            bool pressed = (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) ||
+                           (Gamepad.current != null && Gamepad.current.rightTrigger.wasPressedThisFrame);
+            if (swingHeld && (pressed || Time.unscaledTime >= nextSwingTime))
             {
+                SwingFrame = Time.frameCount;
+                if (IsSwinging) StopCoroutine(swingRoutine);
                 nextSwingTime = Time.unscaledTime + swingInterval;
                 swingRoutine = StartCoroutine(AnimateSwing());
             }

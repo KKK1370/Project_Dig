@@ -2,6 +2,7 @@ using UnityEngine;
 
 namespace BornToDig.CharacterMVP
 {
+    [DefaultExecutionOrder(-200)]
     [DisallowMultipleComponent]
     public sealed class DwarfVisualSlot : MonoBehaviour
     {
@@ -14,7 +15,18 @@ namespace BornToDig.CharacterMVP
         [SerializeField] private Vector3 localEulerAngles = Vector3.zero;
         [SerializeField] private Vector3 localScale = Vector3.one;
 
+        [Header("Built-in dwarf (empty prefab slot)")]
+        [SerializeField] private bool startInThirdPerson = false;
+        [SerializeField, Min(1.2f)] private float thirdPersonDistance = 4.1f;
+        private DwarfPerspective perspective;
         private GameObject spawnedVisual;
+
+        private void Update() => perspective?.BeforeGameplay();
+        private void LateUpdate() => perspective?.Present(thirdPersonDistance);
+        private void OnDisable() => perspective?.Suspend();
+        private void OnDestroy() => perspective?.Dispose();
+
+        public void EquipThirdPersonTool(GameObject prefab) => perspective?.Equip(prefab);
 
         private void Start()
         {
@@ -29,13 +41,26 @@ namespace BornToDig.CharacterMVP
 
         public void RebuildVisual()
         {
+            perspective?.Dispose();
+            perspective = null;
             if (spawnedVisual != null)
             {
                 Destroy(spawnedVisual);
                 spawnedVisual = null;
             }
 
-            if (dwarfVisualPrefab == null || modelRoot == null)
+            if (modelRoot == null) return;
+            var owner = GetComponent<FpsCharacterController>();
+            if (!dwarfVisualPrefab && owner && Application.isPlaying)
+            {
+                var model = Resources.Load<GameObject>(DwarfPerspective.ModelPath);
+                if (!model) { Debug.LogError("Dwarf.fbx not found. Keeping FPS.", this); return; }
+                spawnedVisual = Instantiate(model, modelRoot, false);
+                spawnedVisual.transform.localPosition = localPosition;
+                perspective = new DwarfPerspective(owner, spawnedVisual, startInThirdPerson);
+                return;
+            }
+            if (!dwarfVisualPrefab)
             {
                 return;
             }
