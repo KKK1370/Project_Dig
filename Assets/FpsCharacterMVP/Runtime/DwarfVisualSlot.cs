@@ -19,6 +19,7 @@ namespace BornToDig.CharacterMVP
         [SerializeField] private bool startInThirdPerson = false;
         [SerializeField, Min(1.2f)] private float thirdPersonDistance = 4.1f;
         private DwarfPerspective perspective;
+        internal bool ThirdPerson => perspective != null && perspective.ThirdPerson;
         private GameObject spawnedVisual;
 
         private void Update() => perspective?.BeforeGameplay();

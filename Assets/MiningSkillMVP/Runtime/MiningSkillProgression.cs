@@ -49,6 +49,7 @@ namespace BornToDig.MiningSkillMVP
         public float CurrentMiningInterval => currentMiningInterval;
         public int NextUpgradeCost => firstUpgradeCost + speedLevel * costIncreasePerLevel;
         public bool SkillScreenOpen => skillScreenOpen;
+        public bool HideCompactHud { get; set; }
 
         private void Awake()
         {
@@ -361,7 +362,7 @@ namespace BornToDig.MiningSkillMVP
             {
                 DrawSkillScreen(width, height);
             }
-            else
+            else if (!HideCompactHud)
             {
                 DrawCompactHud(width);
             }

@@ -32,6 +32,7 @@ namespace BornToDig.CharacterMVP
         private string active;
         private float time;
         private bool thirdPerson;
+        internal bool ThirdPerson => thirdPerson;
 
         private float swingRemaining;
         private bool showingBody;

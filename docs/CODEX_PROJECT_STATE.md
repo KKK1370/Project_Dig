@@ -94,6 +94,9 @@ Runtimeコードは基本的に `Assembly-CSharp`、Editorコードは `Assembly
 
 ## Scenes
 
+- `Assets/Stonepass/Dwarf_Raven.unity` は洞窟マップの独立した確認シーン。Unity 6000.5.7f1 で開き、Play で大岩、湖、馬車、坑道を確認できる。V で FPS と TPS を切り替え、ホイールで視野角を調整し、中クリックで初期値に戻す。F1 で操作説明とスキル表示を切り替える。
+- Raven は既存の `DwarfPlayer` と、`Stonepass` 配下の各フォルダや `Basin` 系フォルダにあるメッシュ、マテリアル、シェーダーを参照する。相対パスで読み込む HLSL も保持する。馬車には `Assets/BornToDig/WagonVisuals/RavenWagon.fbx` を使用する。既存のマップとビルド開始シーンは変更していない。
+
 - `Assets/BornToDig/Maps/Map01/Area01/Scenes/Map01_Area01.unity` — 本番用のMap 01 / Area 01草原環境ベース。80m四方の緩やかなTerrain、PurePoly Mining Packの樹木・草・背景岩、暖色昼光、URP Volume、弱いWind、FPS Playerを持つ。宇宙船・巨大採掘岩・採掘対象は置かず、Transformのみの`Future_Spaceship_Area`と`Future_GiantRock_Area`で予約範囲を示す。
 - `Assets/BornToDig/VoxelRock/Scenes/VoxelRockMVP.unity` — 現在の開発対象Scene。working treeではVoxelRockを外し、`PebbleRockCluster_Test`、FPS、Main Camera/MiningTool、金塊、Manager、TMP UI、Ground、Directional Lightを持つ。
 - `Assets/Scenes/SampleScene.unity` — 旧32³ `ClickableVoxelRock` と `FlyCameraController` を含む別テスト系。現行FPS/Pebble Sceneと混同しない。

@@ -5,6 +5,8 @@ namespace BornToDig.CharacterMVP
     [DisallowMultipleComponent]
     public sealed class CharacterMvpHud : MonoBehaviour
     {
+        public bool HideControlHints { get; set; }
+
         private GUIStyle titleStyle;
         private GUIStyle textStyle;
 
@@ -19,6 +21,11 @@ namespace BornToDig.CharacterMVP
             float width = Screen.width / uiScale;
             float height = Screen.height / uiScale;
             DrawCrosshair(width, height);
+            if (HideControlHints)
+            {
+                GUI.matrix = oldMatrix;
+                return;
+            }
 
             GUI.Box(new Rect(20f, 20f, 315f, 142f), GUIContent.none);
             GUI.Label(new Rect(38f, 35f, 275f, 28f), "BORN TO DIG - CHARACTER MVP", titleStyle);
