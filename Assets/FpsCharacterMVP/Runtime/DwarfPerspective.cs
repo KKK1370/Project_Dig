@@ -122,8 +122,28 @@ namespace BornToDig.CharacterMVP
                 thirdPerson = !thirdPerson;
         }
 
-        internal void Present(float distance)
+        private float stridePhase;
+        internal bool FootPlanted { get; private set; }
+
+        // Both dwarf clips plant L at 0 and R at 0.5. Keep a single phase across
+        // walk/run and camera changes, including frames where the body is hidden.
+        private void AdvanceStride(bool moving, bool running, float speed, float dt)
         {
+            if (!moving || !motor.isGrounded)
+            {
+                stridePhase = 0f;
+                return;
+            }
+            float length = poses[running ? "Run" : "Walk"].GetAnimationClip().length;
+            float rate = Mathf.Clamp01(speed / Mathf.Max(.01f, player.WalkSpeed));
+            float next = stridePhase + dt * rate / length;
+            FootPlanted = next >= (stridePhase < .5f ? .5f : 1f);
+            stridePhase = Mathf.Repeat(next, 1f);
+        }
+
+        internal void Present(float distance, bool useClipCadence)
+        {
+            FootPlanted = false;
             if (!graph.IsValid() || !camera) return;
             bool visible = false;
             if (thirdPerson)
@@ -152,12 +172,12 @@ namespace BornToDig.CharacterMVP
                 inFlight = false;
                 jumpWeight = 0f;
             }
-            if (!visible) { swingRemaining = 0; return; }
-
             Vector3 velocity = motor.velocity;
             float speed = new Vector2(velocity.x, velocity.z).magnitude;
             bool moving = speed > .1f && player.InputCaptured;
             bool running = moving && speed > player.WalkSpeed * 1.05f;
+            if (useClipCadence) AdvanceStride(moving, running, speed, Time.deltaTime);
+            if (!visible) { swingRemaining = 0; return; }
             bool swinging = swing && swing.SwingFrame == Time.frameCount;
             if (swinging) swingRemaining = Mathf.Max(.42f, swing.SwingInterval);
             swingRemaining = Mathf.Max(0f, swingRemaining - Time.deltaTime);
@@ -194,7 +214,8 @@ namespace BornToDig.CharacterMVP
             float length = pose.GetAnimationClip().length;
             float rate = next == "Mine" ? length / Mathf.Max(.42f, swing.SwingInterval) :
                 moving ? Mathf.Clamp(speed / (running ? 2.6f : .92f) / 1.65f, .7f, 1.8f) : 1f;
-            pose.SetTime(next == "Mine" ? Mathf.Min(time, length) : Mathf.Repeat(time, length));
+            pose.SetTime(next == "Mine" ? Mathf.Min(time, length) :
+                useClipCadence && moving ? stridePhase * length : Mathf.Repeat(time, length));
 
             // These clips have 26 intervals: toes leave at 5, touch at 20,
             // knees compress at 21 and the recovery ends at 26.

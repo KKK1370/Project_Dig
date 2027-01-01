@@ -94,6 +94,9 @@ Runtimeコードは基本的に `Assembly-CSharp`、Editorコードは `Assembly
 
 ## Scenes
 
+- `Assets/DwarfVillage/Cinderhook/Dwarf_Cinderhook.unity` はドワーフ村の独立した確認シーン。Unity 6000.5.7f1 でこのファイルを開いて再生する。家には歩いて入れ、ベッドのそばで E を押すと朝・昼・夕方・夜の順で時間帯と BGM が切り替わる。
+- 村の住人40人は `CinderCompany` が管理し、寄り道には `Cinderhook/Resources/CinderhookPaths.bytes` を使う。足音と歩行の同期は `CinderWeather` が `DwarfVisualSlot.UseClipCadence` を有効にした間だけ動作する。村はこのブランチのプレイヤーと洞窟の共通素材を使う。
+
 - `Assets/Stonepass/Dwarf_Raven.unity` は洞窟マップの独立した確認シーン。Unity 6000.5.7f1 で開き、Play で大岩、湖、馬車、坑道を確認できる。V で FPS と TPS を切り替え、ホイールで視野角を調整し、中クリックで初期値に戻す。F1 で操作説明とスキル表示を切り替える。
 - Raven は既存の `DwarfPlayer` と、`Stonepass` 配下の各フォルダや `Basin` 系フォルダにあるメッシュ、マテリアル、シェーダーを参照する。相対パスで読み込む HLSL も保持する。馬車には `Assets/BornToDig/WagonVisuals/RavenWagon.fbx` を使用する。既存のマップとビルド開始シーンは変更していない。
 

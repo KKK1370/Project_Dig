@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Room04
+  m_Shader: {fileID: 4800000, guid: 71e726c64f08d7c4ab09b69729c91128, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Contact:
+        m_Texture: {fileID: 2800000, guid: b375efee910661b44b32e4307d1039b2, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Cull: 0
+    - _Cutoff: 0
+    m_Colors:
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _Gem: {r: 0, g: 2.39, b: 4.07, a: 15.2}
+    - _Hearth: {r: -4.9352007, g: 1.05, b: 0.1799999, a: 6.74}
+    - _Lamps: {r: -2.76024, g: -1.98, b: 2.76024, a: 1.98}
+    - _Skylight: {r: 0, g: 4.8, b: 6.01, a: 6.3}
+    - _Span: {r: 6.5720005, g: 6.2653503, b: 6.82, a: 4.01}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

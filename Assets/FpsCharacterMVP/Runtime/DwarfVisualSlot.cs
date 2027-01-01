@@ -22,8 +22,17 @@ namespace BornToDig.CharacterMVP
         internal bool ThirdPerson => perspective != null && perspective.ThirdPerson;
         private GameObject spawnedVisual;
 
+        // Opt in per scene. The original controller timing stays in use elsewhere.
+        public bool UseClipCadence { get; set; }
+        public event System.Action FootPlanted;
+
         private void Update() => perspective?.BeforeGameplay();
-        private void LateUpdate() => perspective?.Present(thirdPersonDistance);
+        private void LateUpdate()
+        {
+            if (perspective == null) return;
+            perspective.Present(thirdPersonDistance, UseClipCadence);
+            if (perspective.FootPlanted) FootPlanted?.Invoke();
+        }
         private void OnDisable() => perspective?.Suspend();
         private void OnDestroy() => perspective?.Dispose();
 
